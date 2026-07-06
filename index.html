@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabela de Valores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --panel:#141317;
+    --panel-2:#1a1920;
+    --gold:#b58a45;
+    --gold-light:#e3cd9c;
+    --ivory:#ece6d9;
+    --muted:#8b877e;
+    --line: rgba(227,205,156,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(181,138,69,0.10), transparent 60%),
+      var(--bg);
+    color:var(--ivory);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:880px;
+    margin:0 auto;
+    padding:72px 24px 100px;
+  }
+
+  /* HERO */
+  .hero{
+    text-align:center;
+    margin-bottom:56px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(34px, 6vw, 54px);
+    letter-spacing:0.03em;
+    margin:0 0 14px;
+    color:var(--gold-light);
+  }
+  .tagline{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:18px;
+    color:var(--muted);
+    margin:0 0 28px;
+  }
+  .refract-line{
+    position:relative;
+    width:180px;
+    height:1px;
+    margin:0 auto;
+    background:var(--line);
+    overflow:hidden;
+  }
+  .refract-line::after{
+    content:'';
+    position:absolute;
+    top:0; left:-40%;
+    width:40%; height:100%;
+    background:linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    animation: sweep 4.5s ease-in-out infinite;
+  }
+  @keyframes sweep{
+    0%{ left:-40%; }
+    50%{ left:100%; }
+    100%{ left:100%; }
+  }
+
+  /* TOGGLE */
+  .toggle-row{
+    display:flex;
+    justify-content:center;
+    margin:44px 0 8px;
+  }
+  .segmented{
+    display:inline-flex;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px;
+    gap:2px;
+  }
+  .segmented button{
+    font-family:'Jost', sans-serif;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    background:transparent;
+    color:var(--muted);
+    border:none;
+    padding:10px 26px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:color .3s ease, background .3s ease;
+  }
+  .segmented button.active{
+    background:linear-gradient(180deg, var(--gold-light), var(--gold));
+    color:#181410;
+    font-weight:500;
+  }
+  .region-note{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:40px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  /* SERVICE LIST */
+  .services{
+    border-top:1px solid var(--line);
+  }
+  .service{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:20px;
+    padding:22px 4px;
+    border-bottom:1px solid var(--line);
+    transition:background .25s ease;
+  }
+  .service:hover{
+    background:rgba(181,138,69,0.045);
+  }
+  .service-name{
+    font-size:16px;
+    font-weight:400;
+    color:var(--ivory);
+  }
+  .service-sub{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:3px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:19px;
+    color:var(--gold-light);
+    white-space:nowrap;
+    min-width:120px;
+    text-align:right;
+    position:relative;
+  }
+  .price.flip{
+    animation:flip .38s ease;
+  }
+  @keyframes flip{
+    0%{ opacity:0; transform:translateY(4px); }
+    100%{ opacity:1; transform:translateY(0); }
+  }
+
+  /* PROTOCOLO CERÂMICO */
+  .protocolo{
+    margin-top:64px;
+    background:linear-gradient(160deg, var(--panel-2), var(--panel));
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:40px 36px;
+    position:relative;
+    overflow:hidden;
+  }
+  .protocolo::before{
+    content:'';
+    position:absolute;
+    top:-50%; left:-20%;
+    width:60%; height:200%;
+    background:linear-gradient(100deg, transparent 40%, rgba(227,205,156,0.06) 50%, transparent 60%);
+    transition:left 1.2s ease;
+  }
+  .protocolo:hover::before{
+    left:120%;
+  }
+  .protocolo-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .protocolo h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:28px;
+    margin:0 0 6px;
+    color:var(--gold-light);
+  }
+  .protocolo p.desc{
+    font-size:14px;
+    color:var(--muted);
+    margin:0 0 28px;
+    max-width:440px;
+    line-height:1.6;
+  }
+  .protocolo-body{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .mini-toggle{
+    display:inline-flex;
+    gap:2px;
+    background:rgba(0,0,0,0.25);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:3px;
+  }
+  .mini-toggle button{
+    font-family:'Jost', sans-serif;
+    font-size:12px;
+    letter-spacing:0.04em;
+    background:transparent;
+    color:var(--muted);
+    border:none;
+    padding:8px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:color .3s ease, background .3s ease;
+  }
+  .mini-toggle button.active{
+    background:var(--gold);
+    color:#181410;
+    font-weight:500;
+  }
+  .protocolo-price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:34px;
+    color:var(--gold-light);
+    text-align:right;
+  }
+  .protocolo-price small{
+    display:block;
+    font-size:11px;
+    color:var(--muted);
+    font-weight:400;
+    letter-spacing:0.05em;
+    margin-top:4px;
+  }
+
+  /* ACORDEÃO */
+  .accordion{
+    margin-top:56px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .acc-item{
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:var(--panel);
+    overflow:hidden;
+  }
+  .acc-item summary{
+    list-style:none;
+    cursor:pointer;
+    padding:20px 24px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:20px;
+    font-weight:500;
+    color:var(--gold-light);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .acc-item summary::-webkit-details-marker{ display:none; }
+  .acc-item summary::after{
+    content:'+';
+    font-family:'IBM Plex Mono', monospace;
+    font-size:20px;
+    color:var(--gold);
+    transition:transform .25s ease;
+  }
+  .acc-item[open] summary::after{
+    transform:rotate(45deg);
+  }
+  .acc-item[open] summary{
+    border-bottom:1px solid var(--line);
+  }
+  .acc-content{
+    padding:28px 24px 32px;
+  }
+
+  .pacote-card{
+    background:rgba(0,0,0,0.2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px 28px;
+    margin-bottom:18px;
+  }
+  .pacote-card h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:20px;
+    color:var(--ivory);
+    margin:0 0 20px;
+  }
+  .tier-row{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+  }
+  .tier{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:8px;
+    padding:18px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:rgba(0,0,0,0.2);
+  }
+  .tier-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    padding:3px 10px;
+    border-radius:999px;
+  }
+  .tier-badge.bronze{ background:rgba(176,120,70,0.18); color:#c98a54; }
+  .tier-badge.prata{ background:rgba(192,192,200,0.15); color:#c7c7cf; }
+  .tier-badge.ouro{ background:rgba(227,205,156,0.18); color:var(--gold-light); }
+  .tier-qty{
+    font-size:13px;
+    color:var(--muted);
+  }
+  .tier-price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:16px;
+    color:var(--gold-light);
+  }
+  .tier-price small{
+    font-size:10px;
+    color:var(--muted);
+  }
+  .pacote-condicao{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:20px;
+    max-width:480px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.6;
+  }
+
+  /* CHECKLIST DE ENVIO */
+  .checklist-group{
+    background:rgba(0,0,0,0.2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px 26px;
+    margin-bottom:16px;
+  }
+  .checklist-group h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:19px;
+    color:var(--gold-light);
+    margin:0 0 18px;
+  }
+  .checklist-sub{
+    font-family:'Jost', sans-serif;
+    font-size:12px;
+    font-weight:300;
+    color:var(--muted);
+    margin-left:8px;
+  }
+  .checklist-pair, .checklist-trio{
+    display:grid;
+    gap:14px;
+  }
+  .checklist-pair{ grid-template-columns:repeat(2, 1fr); }
+  .checklist-trio{ grid-template-columns:repeat(3, 1fr); }
+  .checklist-item{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    padding:14px 16px;
+    background:rgba(0,0,0,0.25);
+    border:1px solid var(--line);
+    border-radius:6px;
+  }
+  .checklist-item strong{
+    font-size:14px;
+    color:var(--ivory);
+    font-weight:500;
+  }
+  .checklist-item span{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  .analises{
+    margin-top:8px;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+  }
+  .analises-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:20px;
+    color:var(--gold-light);
+    text-align:center;
+    margin:0 0 12px;
+  }
+  .analises-desc{
+    text-align:center;
+    max-width:440px;
+    margin:0 auto 32px;
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+  .analises-pair{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+  }
+  .analise-card{
+    background:rgba(0,0,0,0.2);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:24px 26px;
+  }
+  .analise-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:2px;
+  }
+  .analise-sub{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:16px;
+  }
+  .analise-card ol{
+    margin:0;
+    padding-left:20px;
+    color:var(--ivory);
+    font-size:13.5px;
+    line-height:2;
+  }
+  .analise-card ol li::marker{
+    color:var(--gold);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+  }
+
+  /* CONTATO */
+  .contato-buttons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .contato-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 26px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    text-decoration:none;
+    font-size:14px;
+    color:var(--ivory);
+    background:rgba(0,0,0,0.2);
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .contato-btn:hover{
+    border-color:var(--gold);
+    background:rgba(0,0,0,0.35);
+  }
+  .contato-btn.whatsapp{ color:#ece6d9; }
+  .contato-btn.whatsapp svg{ color:#5fbf6a; }
+
+  .endereco{
+    text-align:center;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+  }
+  .endereco-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .endereco p{
+    margin:0;
+    font-size:14px;
+    line-height:1.8;
+    color:var(--ivory);
+  }
+
+  /* FOOTER */
+  .footnote{
+    margin-top:56px;
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.8;
+  }
+  .partners-note{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:15px;
+    color:#a89a78;
+  }
+
+  @media (max-width:520px){
+    .wrap{padding:48px 18px 70px;}
+    .service{flex-direction:row;}
+    .protocolo{padding:30px 22px;}
+    .protocolo-body{flex-direction:column; align-items:flex-start;}
+    .protocolo-price{text-align:left;}
+    .tier-row{grid-template-columns:1fr;}
+    .checklist-pair, .checklist-trio{grid-template-columns:1fr;}
+    .analises-pair{grid-template-columns:1fr;}
+    .contato-buttons{flex-direction:column; align-items:stretch;}
+    .contato-btn{justify-content:center;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .refract-line::after{animation:none;}
+    .protocolo::before{transition:none; display:none;}
+    .price.flip{animation:none;}
+  }
+
+  button:focus-visible, .segmented button:focus-visible, .mini-toggle button:focus-visible{
+    outline:2px solid var(--gold-light);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Atelier Pablio Caetano</div>
+    <h1>NL Light Refraction™</h1>
+    <p class="tagline">Ciência, luz e precisão para resultados que refletem excelência.</p>
+    <div class="refract-line"></div>
+  </div>
+
+  <div class="toggle-row">
+    <div class="segmented" role="tablist" aria-label="Região da restauração">
+      <button class="active" data-region="anterior" role="tab" aria-selected="true">Anterior</button>
+      <button data-region="posterior" role="tab" aria-selected="false">Posterior</button>
+    </div>
+  </div>
+  <p class="region-note" id="regionNote">valores para região anterior</p>
+
+  <div class="services" id="serviceList"></div>
+
+  <div class="protocolo">
+    <div class="protocolo-label">Arcada completa</div>
+    <h2>Protocolo Cerâmico</h2>
+    <p class="desc">Valor fechado por arcada, conforme condição comercial vigente do Atelier.</p>
+    <div class="protocolo-body">
+      <div class="mini-toggle" role="tablist" aria-label="Condição de pagamento">
+        <button class="active" data-cond="padrao" role="tab" aria-selected="true">Padrão</button>
+        <button data-cond="antecipado" role="tab" aria-selected="false">Pagamento antecipado</button>
+      </div>
+      <div class="protocolo-price" id="protocoloPrice">
+        R$ 12.000,00
+        <small id="protocoloSub">condição padrão</small>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACORDEÃO -->
+  <div class="accordion">
+
+    <details class="acc-item">
+      <summary>Pacotes</summary>
+      <div class="acc-content">
+
+        <div class="pacote-card">
+          <h3>Laminados Cerâmicos</h3>
+          <div class="tier-row">
+            <div class="tier">
+              <span class="tier-badge bronze">Bronze</span>
+              <span class="tier-qty">20 unidades</span>
+              <span class="tier-price">R$ 520,00 <small>/un</small></span>
+            </div>
+            <div class="tier">
+              <span class="tier-badge prata">Prata</span>
+              <span class="tier-qty">60 unidades</span>
+              <span class="tier-price">R$ 450,00 <small>/un</small></span>
+            </div>
+            <div class="tier">
+              <span class="tier-badge ouro">Ouro</span>
+              <span class="tier-qty">100 unidades</span>
+              <span class="tier-price">R$ 399,00 <small>/un</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pacote-card">
+          <h3>Protocolo Cerâmico</h3>
+          <div class="tier-row">
+            <div class="tier">
+              <span class="tier-badge bronze">Bronze</span>
+              <span class="tier-qty">2 protocolos</span>
+              <span class="tier-price">R$ 10.000,00 <small>/protocolo</small></span>
+            </div>
+            <div class="tier">
+              <span class="tier-badge prata">Prata</span>
+              <span class="tier-qty">5 protocolos</span>
+              <span class="tier-price">R$ 8.000,00 <small>/protocolo</small></span>
+            </div>
+            <div class="tier">
+              <span class="tier-badge ouro">Ouro</span>
+              <span class="tier-qty">10 protocolos</span>
+              <span class="tier-price">R$ 7.000,00 <small>/protocolo</small></span>
+            </div>
+          </div>
+        </div>
+
+        <p class="pacote-condicao">Os valores dos pacotes são aplicáveis apenas para propostas fechadas antes do envio dos casos ao Atelier.</p>
+      </div>
+    </details>
+
+    <details class="acc-item">
+      <summary>Checklist de Envio do Trabalho</summary>
+      <div class="acc-content">
+
+        <div class="checklist-group">
+          <h3>Fotos <span class="checklist-sub">câmera ou celular</span></h3>
+          <div class="checklist-pair">
+            <div class="checklist-item">
+              <strong>Cor</strong>
+              <span>Final e preparos, com escala VITA</span>
+            </div>
+            <div class="checklist-item">
+              <strong>Mockup</strong>
+              <span>Enceramento, sorriso da face</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="checklist-group">
+          <h3>Materiais</h3>
+          <div class="checklist-trio">
+            <div class="checklist-item">
+              <strong>Componentes</strong>
+              <span>Análogo, Tbase</span>
+            </div>
+            <div class="checklist-item">
+              <strong>Registro Oclusal</strong>
+              <span>Material rígido</span>
+            </div>
+            <div class="checklist-item">
+              <strong>Antagonista</strong>
+              <span>Digital ou analógico</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="analises">
+          <h3 class="analises-title">Análises Clínicas</h3>
+          <p class="analises-desc">É de responsabilidade do dentista analisar os preparos e moldagens antes do envio ao laboratório.</p>
+
+          <div class="analises-pair">
+            <div class="analise-card">
+              <div class="analise-label">Preparos</div>
+              <div class="analise-sub">Verificar antes do envio</div>
+              <ol>
+                <li>Bordo</li>
+                <li>Eixo de inserção</li>
+                <li>Preparo proximal</li>
+                <li>Espaço</li>
+                <li>Regularidade do preparo</li>
+                <li>Ângulos vivos</li>
+                <li>Oclusão</li>
+              </ol>
+            </div>
+            <div class="analise-card">
+              <div class="analise-label">Moldagens</div>
+              <div class="analise-sub">Digital ou analógico</div>
+              <ol>
+                <li>Nitidez do molde</li>
+                <li>Antagonista</li>
+                <li>Registro oclusal</li>
+                <li>Preparos visíveis</li>
+                <li>Perfil gengival (implantes)</li>
+                <li>Scanbody (implantes)</li>
+                <li>Referência estética</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc-item">
+      <summary>Contatos</summary>
+      <div class="acc-content">
+        <div class="contato-buttons">
+          <a class="contato-btn whatsapp" href="https://wa.me/553497634223" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2m0 1.67c2.24 0 4.35.87 5.93 2.46a8.3 8.3 0 0 1 2.45 5.92c0 4.62-3.76 8.38-8.38 8.38a8.4 8.4 0 0 1-4.27-1.16l-.31-.18-3.12.82.83-3.04-.2-.32a8.36 8.36 0 0 1-1.28-4.47c0-4.62 3.76-8.38 8.38-8.38m4.63 6.03c-.14-.24-.5-.39-.94-.61-.44-.22-2.59-1.28-2.99-1.42-.4-.15-.69-.22-.98.22-.29.44-1.12 1.42-1.37 1.71-.25.29-.5.32-.94.1-.44-.22-1.85-.68-3.52-2.17-1.3-1.16-2.18-2.6-2.43-3.04-.25-.44-.03-.68.19-.9.2-.2.44-.5.66-.76.22-.25.29-.44.44-.73.15-.29.07-.54-.03-.76-.1-.22-.98-2.36-1.34-3.23-.35-.85-.71-.73-.98-.74-.25-.02-.54-.02-.83-.02s-.76.1-1.16.54c-.4.44-1.52 1.48-1.52 3.62s1.56 4.2 1.78 4.49c.22.29 3.07 4.69 7.44 6.58 1.04.45 1.85.72 2.48.92 1.04.33 1.99.28 2.74.17.84-.12 2.59-1.06 2.95-2.08.37-1.03.37-1.9.26-2.09"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <a class="contato-btn email" href="mailto:pablioac@hotmail.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span>pablioac@hotmail.com</span>
+          </a>
+        </div>
+        <div class="endereco">
+          <div class="endereco-label">Endereço</div>
+          <p>
+            Rua Johen Carneiro, 715<br>
+            Bairro Lidice<br>
+            CEP 38400-072<br>
+            Uberlândia — MG
+          </p>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="footnote">
+    Valores válidos para propostas fechadas conforme condição comercial vigente do Atelier.
+    <div class="partners-note">
+      O Atelier mantém um número limitado de vagas na Carta de Parceiros, com condições exclusivas além da tabela acima.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const services = [
+    { name: "Enceramento Diagnóstico", sub: "por elemento", anterior: 69, posterior: 69 },
+    { name: "Provisório Fresado (PMMA)", sub: "por elemento", anterior: 180, posterior: 180 },
+    { name: "E-max Estratificado NL Light Refraction™", sub: "unitário", anterior: 580, posterior: 390 },
+    { name: "Dentogengival", sub: "unitário", anterior: 900, posterior: 690 },
+    { name: "Resina Composta", sub: "unitário", anterior: 450, posterior: 350 },
+    { name: "Modelo Impresso", sub: "por elemento", anterior: 60, posterior: 60 },
+  ];
+
+  const fmt = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  const listEl = document.getElementById('serviceList');
+  let currentRegion = 'anterior';
+
+  function renderServices(){
+    listEl.innerHTML = services.map((s, i) => `
+      <div class="service">
+        <div>
+          <div class="service-name">${s.name}</div>
+          <span class="service-sub">${s.sub}</span>
+        </div>
+        <div class="price flip" id="price-${i}">${fmt(s[currentRegion])}</div>
+      </div>
+    `).join('');
+  }
+  renderServices();
+
+  document.querySelectorAll('.segmented button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.segmented button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      currentRegion = btn.dataset.region;
+      document.getElementById('regionNote').textContent = `valores para região ${currentRegion}`;
+      renderServices();
+    });
+  });
+
+  const protocoloValues = { padrao: 12000, antecipado: 9000 };
+  document.querySelectorAll('.mini-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mini-toggle button').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      const cond = btn.dataset.cond;
+      const priceEl = document.getElementById('protocoloPrice');
+      priceEl.style.opacity = 0;
+      setTimeout(() => {
+        priceEl.innerHTML = `${fmt(protocoloValues[cond])}<small>condição ${cond === 'padrao' ? 'padrão' : 'antecipada'}</small>`;
+        priceEl.style.opacity = 1;
+      }, 180);
+    });
+  });
+  document.getElementById('protocoloPrice').style.transition = 'opacity .18s ease';
+</script>
+
+</body>
+</html>
